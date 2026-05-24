@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revision Strategies Handbook — BSC 2025–26</title>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --bg: #f8f7f4;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent2: #16a34a;
+    --accent3: #dc2626;
+    --accent4: #9333ea;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --yellow: #fbbf24;
+    --teal: #0891b2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 64px 24px 56px;
+    text-align: center;
+  }
+  .hero .tag {
+    display: inline-block;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.12);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: normal;
+    line-height: 1.25;
+    max-width: 700px;
+    margin: 0 auto 16px;
+  }
+  .hero p {
+    color: rgba(255,255,255,.7);
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* NAV */
+  .toc {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .toc a {
+    display: block;
+    padding: 14px 16px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .toc a:hover { color: var(--ink); border-color: var(--accent); }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+
+  .lead {
+    font-size: 17px;
+    color: #374151;
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+
+  /* CARDS */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 15px;
+    color: #4b5563;
+    line-height: 1.6;
+  }
+
+  /* MEMORY DIAGRAM */
+  .memory-flow {
+    display: grid;
+    grid-template-columns: 1fr 48px 1fr;
+    grid-template-rows: auto 48px auto;
+    gap: 0;
+    margin: 40px 0;
+    max-width: 560px;
+  }
+
+  .mem-box {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+
+  .mem-box .num {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+  }
+
+  .mem-box strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .mem-box span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .mem-box.blue  { border-color: var(--accent);  background: #eff6ff; }
+  .mem-box.green { border-color: var(--accent2); background: #f0fdf4; }
+  .mem-box.purple{ border-color: var(--accent4); background: #faf5ff; }
+
+  /* grid placement */
+  .mem-box.pos-1 { grid-column: 1; grid-row: 1; }
+  .mem-box.pos-2 { grid-column: 3; grid-row: 1; }
+  .mem-box.pos-3 { grid-column: 3; grid-row: 3; }
+  .mem-box.pos-4 { grid-column: 1; grid-row: 3; }
+
+  .mem-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: var(--muted);
+  }
+
+  /* arrow positions */
+  .mem-arrow.right { grid-column: 2; grid-row: 1; }
+  .mem-arrow.down  { grid-column: 3; grid-row: 2; }
+  .mem-arrow.left  { grid-column: 2; grid-row: 3; transform: scaleX(-1); }
+  .mem-arrow.up    { grid-column: 1; grid-row: 2; }
+
+  /* FORGETTING CURVE */
+  .curve-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 32px;
+    margin: 32px 0;
+  }
+
+  .curve-wrap h3 {
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 8px;
+  }
+
+  .curve-wrap .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  svg.curve { width: 100%; height: auto; overflow: visible; }
+
+  .curve-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 160px;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .stat .big {
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat .label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* LEITNER SYSTEM */
+  .leitner {
+    display: flex;
+    gap: 16px;
+    margin: 32px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .lbox {
+    flex: 1;
+    min-width: 180px;
+    border-radius: 14px;
+    padding: 24px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .lbox.b1 { background: #fef3c7; border: 2px solid #f59e0b; }
+  .lbox.b2 { background: #dbeafe; border: 2px solid #3b82f6; }
+  .lbox.b3 { background: #dcfce7; border: 2px solid #22c55e; }
+
+  .lbox .box-num {
+    font-size: 36px;
+    font-weight: bold;
+    opacity: .3;
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    line-height: 1;
+  }
+
+  .lbox h4 { font-size: 16px; margin-bottom: 4px; }
+  .lbox .freq { font-family: 'Courier New', monospace; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .lbox p { font-size: 13px; color: #374151; }
+
+  .leitner-arrow {
+    align-self: center;
+    font-size: 24px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  /* DO/DON'T */
+  .dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 600px) { .dos { grid-template-columns: 1fr; } }
+
+  .do-box {
+    border-radius: 12px;
+    padding: 24px 22px;
+  }
+
+  .do-box.do   { background: #f0fdf4; border: 1px solid #86efac; }
+  .do-box.dont { background: #fff1f2; border: 1px solid #fca5a5; }
+
+  .do-box h4 {
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .do-box.do   h4 { color: var(--accent2); }
+  .do-box.dont h4 { color: var(--accent3); }
+
+  .do-box ul { list-style: none; padding: 0; }
+  .do-box ul li { font-size: 14px; padding: 5px 0; padding-left: 20px; position: relative; color: #374151; }
+  .do-box ul li::before { position: absolute; left: 0; }
+  .do-box.do   ul li::before { content: '✓'; color: var(--accent2); }
+  .do-box.dont ul li::before { content: '✗'; color: var(--accent3); }
+
+  /* POMODORO */
+  .pomodoro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 32px 0;
+    justify-content: center;
+  }
+
+  .pom-block {
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .pom-block.work  { background: #fee2e2; border: 2px solid #f87171; }
+  .pom-block.break { background: #dcfce7; border: 2px solid #4ade80; }
+  .pom-block.long  { background: #dbeafe; border: 2px solid #60a5fa; }
+
+  .pom-block .time { font-size: 28px; font-weight: bold; line-height: 1; }
+  .pom-block .name { font-size: 12px; margin-top: 4px; color: var(--muted); }
+
+  .pom-sep { font-size: 22px; color: var(--border); }
+  .pom-repeat { font-family: 'Courier New', monospace; font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* HABITS */
+  .habits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .habit {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+  }
+
+  .habit .icon { font-size: 28px; margin-bottom: 10px; }
+  .habit h4 { font-size: 15px; margin-bottom: 6px; }
+  .habit p  { font-size: 13px; color: var(--muted); }
+
+  /* TIMETABLE */
+  .timetable-wrap {
+    overflow-x: auto;
+    margin-top: 32px;
+  }
+
+  table.tt {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  table.tt th {
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 12px;
+    text-align: center;
+    font-weight: normal;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+  }
+
+  table.tt td {
+    padding: 10px 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  table.tt .slot { border-radius: 6px; padding: 6px 8px; font-size: 12px; }
+  table.tt .eng  { background: #fce7f3; }
+  table.tt .math { background: #dbeafe; }
+  table.tt .sci  { background: #dcfce7; }
+  table.tt .hist { background: #fef3c7; }
+  table.tt .brk  { background: #f3f4f6; color: var(--muted); font-style: italic; }
+  table.tt .row-label { font-family: 'Courier New', monospace; font-size: 11px; color: var(--muted); background: #f9fafb; white-space: nowrap; }
+
+  /* INEFFECTIVE */
+  .ineffective {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .ineff-card {
+    background: #fff1f2;
+    border: 1px solid #fca5a5;
+    border-radius: 12px;
+    padding: 20px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .ineff-card .icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .ineff-card p { font-size: 14px; color: #374151; }
+
+  /* DUAL CODING */
+  .dual-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 32px;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .dual-wrap .dc-text { flex: 1; min-width: 200px; }
+  .dual-wrap .dc-visual { flex: 1; min-width: 200px; }
+
+  .dc-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dc-row:last-child { border-bottom: none; }
+  .dc-row .pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+  }
+  .dc-row .pill.words { background: #dbeafe; color: #1d4ed8; }
+  .dc-row .pill.images { background: #fce7f3; color: #9d174d; }
+  .dc-row .plus { font-size: 20px; color: var(--muted); }
+  .dc-row .result { font-size: 13px; color: #374151; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+  }
+
+  /* UTIL */
+  .highlight {
+    background: #fefce8;
+    border-left: 4px solid var(--yellow);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 24px 0;
+    font-size: 15px;
+    color: #374151;
+  }
+
+  .key-fact {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    margin: 0 2px;
+  }
+
+  @media (max-width: 640px) {
+    .leitner { flex-direction: column; }
+    .leitner-arrow { transform: rotate(90deg); }
+    .toc { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="tag">BSC · 2025–2026</div>
+  <h1>Revision Strategies<br>for Students &amp; Parents</h1>
+  <p>Science-based guidance on how memory works and which revision strategies actually deliver results.</p>
+</header>
+
+<!-- NAV -->
+<nav class="toc">
+  <a href="#memory">Memory</a>
+  <a href="#forgetting">Forgetting Curve</a>
+  <a href="#retrieval">Retrieval</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#practice">Practice</a>
+  <a href="#summarising">Summarising</a>
+  <a href="#habits">Habits</a>
+  <a href="#timetable">Timetable</a>
+</nav>
+
+<!-- SECTION 1: MEMORY -->
+<section id="memory">
+  <div class="container">
+    <div class="section-label">01 — Science of learning</div>
+    <h2>How Memory Actually Works</h2>
+    <p class="lead">Before picking a revision strategy, it helps to understand the system you're working with. Memory isn't one thing — it's three stages, and most revision mistakes happen at the handoff between them.</p>
+
+    <div class="memory-flow">
+      <div class="mem-box blue pos-1">
+        <div class="num">Stage 1</div>
+        <strong>Attention</strong>
+        <span>Acknowledges new information</span>
+      </div>
+      <div class="mem-arrow right">→</div>
+      <div class="mem-box pos-2">
+        <div class="num">Stage 2</div>
+        <strong>Working Memory</strong>
+        <span>~5 items · ~30 seconds</span>
+      </div>
+      <div class="mem-arrow up">↑</div>
+      <div class="mem-arrow down">↓</div>
+      <div class="mem-box purple pos-4">
+        <div class="num">Retrieval</div>
+        <strong>Active Recall</strong>
+        <span>Brings knowledge back into use</span>
+      </div>
+      <div class="mem-arrow left">→</div>
+      <div class="mem-box green pos-3">
+        <div class="num">Stage 3</div>
+        <strong>Long-term Memory</strong>
+        <span>Unlimited · requires effort to encode</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">🧠</div>
+        <h3>Working memory is tiny</h3>
+        <p>Research suggests we can hold roughly 5 things in working memory at a time, for around 30 seconds. Overloading it — through cramming or multitasking — means information never makes it to long-term storage.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#f0fdf4">♾️</div>
+        <h3>Long-term memory is vast</h3>
+        <p>Once information is properly encoded, long-term memory is effectively unlimited. The challenge isn't capacity — it's getting information stored there in the first place, and keeping it from fading.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#faf5ff">💡</div>
+        <h3>Learning = a change in long-term memory</h3>
+        <p>Whatever you think about, that's what you remember. Revision activities must require genuine thinking — not passive re-reading. The harder the brain works to retrieve something, the better it sticks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: FORGETTING CURVE -->
+<section id="forgetting">
+  <div class="container">
+    <div class="section-label">02 — Ebbinghaus, 1885</div>
+    <h2>The Forgetting Curve</h2>
+    <p class="lead">Forgetting is completely natural. Without conscious review, most of what we learn disappears quickly. The good news: each time we revisit material, the curve flattens.</p>
+
+    <div class="curve-wrap">
+      <h3>Memory Retention Over Time</h3>
+      <p class="subtitle">Without review — and how spaced repetition changes the picture</p>
+
+      <svg class="curve" viewBox="0 0 700 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Grid -->
+        <line x1="60" y1="20" x2="60" y2="210" stroke="#e5e7eb" stroke-width="1"/>
+        <line x1="60" y1="210" x2="660" y2="210" stroke="#e5e7eb" stroke-width="1"/>
+        <line x1="60" y1="80"  x2="660" y2="80"  stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="60" y1="140" x2="660" y2="140" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- Y labels -->
+        <text x="50" y="24"  fill="#9ca3af" font-size="11" text-anchor="end">100%</text>
+        <text x="50" y="84"  fill="#9ca3af" font-size="11" text-anchor="end">60%</text>
+        <text x="50" y="144" fill="#9ca3af" font-size="11" text-anchor="end">33%</text>
+        <text x="50" y="214" fill="#9ca3af" font-size="11" text-anchor="end">0%</text>
+
+        <!-- X labels -->
+        <text x="60"  y="228" fill="#9ca3af" font-size="11" text-anchor="middle">Day 0</text>
+        <text x="160" y="228" fill="#9ca3af" font-size="11" text-anchor="middle">Day 1</text>
+        <text x="280" y="228" fill="#9ca3af" font-size="11" text-anchor="middle">Day 3</text>
+        <text x="430" y="228" fill="#9ca3af" font-size="11" text-anchor="middle">Week 1</text>
+        <text x="580" y="228" fill="#9ca3af" font-size="11" text-anchor="middle">Month 1</text>
+
+        <!-- Forgetting curve (no review) -->
+        <path d="M60,20 C100,20 130,50 160,100 C200,150 240,165 280,170 C340,177 390,182 430,185 C500,188 560,190 660,192"
+              stroke="#dc2626" stroke-width="2.5" fill="none"/>
+
+        <!-- Reviewed curve (with repetition) — flatter -->
+        <path d="M60,20 C80,20 130,28 160,60 C190,75 210,68 230,55 C250,42 260,55 280,70 C310,85 320,77 340,65 C360,55 375,65 390,80 C420,90 430,82 450,72 C490,60 520,62 580,65 C620,66 640,66 660,66"
+              stroke="#16a34a" stroke-width="2.5" fill="none" stroke-dasharray="6,3"/>
+
+        <!-- Dots for forgetting curve -->
+        <circle cx="160" cy="100" r="5" fill="#dc2626"/>
+        <text x="170" y="97" fill="#dc2626" font-size="10" text-anchor="start">60%</text>
+        <circle cx="60" cy="20" r="5" fill="#dc2626"/>
+        <circle cx="660" cy="192" r="5" fill="#dc2626"/>
+
+        <!-- Legend -->
+        <line x1="350" y1="245" x2="380" y2="245" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="385" y="249" fill="#6b7280" font-size="11">No review</text>
+        <line x1="460" y1="245" x2="490" y2="245" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="6,3"/>
+        <text x="495" y="249" fill="#6b7280" font-size="11">With spaced review</text>
+      </svg>
+
+      <div class="curve-stats">
+        <div class="stat">
+          <div class="big" style="color:var(--accent3)">60%</div>
+          <div class="label">Memory retention after just 3 days without review</div>
+        </div>
+        <div class="stat">
+          <div class="big" style="color:var(--accent)">24h</div>
+          <div class="label">Window to review material before the steepest drop</div>
+        </div>
+        <div class="stat">
+          <div class="big" style="color:var(--accent2)">↑</div>
+          <div class="label">Each repetition flattens the curve and rebuilds retention</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Key takeaway for parents:</strong> Asking your child to explain something they learned today — even casually at dinner — counts as retrieval practice and helps fight the forgetting curve.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: RETRIEVAL PRACTICE -->
+<section id="retrieval">
+  <div class="container">
+    <div class="section-label">03 — Strategy 1</div>
+    <h2>Retrieval Practice &amp; Flashcards</h2>
+    <p class="lead">Actively recalling information from memory — rather than re-reading it — is one of the most powerful learning strategies available. It builds confidence and reveals knowledge gaps.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" style="background:#fef3c7">❓</div>
+        <h3>Knowledge quizzing</h3>
+        <p>Low-stakes tests and multiple-choice questions. The act of trying to recall — even incorrectly — strengthens memory more than passive reading.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">📝</div>
+        <h3>Past paper questions</h3>
+        <p>Practicing on real exam questions builds familiarity with format, timing, and the depth of answer required.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#f0fdf4">🗣️</div>
+        <h3>Verbal questions</h3>
+        <p>Parents asking questions out loud is a highly effective form of retrieval — no specialist knowledge required, just curiosity.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px; margin-bottom:8px; font-size:20px; font-weight:normal">The Leitner System</h3>
+    <p style="color:#4b5563; margin-bottom:8px; font-size:15px">A simple 3-box system for spaced flashcard review. Cards that are recalled correctly move to a box reviewed less often. Cards answered incorrectly go back to Box 1.</p>
+
+    <div class="leitner">
+      <div class="lbox b1">
+        <div class="box-num">1</div>
+        <h4>Box 1</h4>
+        <div class="freq">Every day</div>
+        <p>New or difficult cards live here until recalled correctly.</p>
+      </div>
+      <div class="leitner-arrow">→</div>
+      <div class="lbox b2">
+        <div class="box-num">2</div>
+        <h4>Box 2</h4>
+        <div class="freq">Twice a week</div>
+        <p>Cards that were answered correctly move here.</p>
+      </div>
+      <div class="leitner-arrow">→</div>
+      <div class="lbox b3">
+        <div class="box-num">3</div>
+        <h4>Box 3</h4>
+        <div class="freq">Once a week</div>
+        <p>Goal: get all cards here. Keep reviewing to maintain retention.</p>
+      </div>
+    </div>
+
+    <div class="dos">
+      <div class="do-box do">
+        <h4>✓ Do</h4>
+        <ul>
+          <li>One piece of information per card</li>
+          <li>Sort by confidence level</li>
+          <li>Create topic decks (use colour coding)</li>
+          <li>Mix up topics each session</li>
+          <li>Focus extra time on difficult areas</li>
+          <li>Move beyond simple facts to analysis</li>
+        </ul>
+      </div>
+      <div class="do-box dont">
+        <h4>✗ Don't</h4>
+        <ul>
+          <li>Spend more time making cards than using them</li>
+          <li>Cram lots of information onto one card</li>
+          <li>Always review cards in the same order</li>
+          <li>Only read the cards — test your memory</li>
+          <li>Skip tough topics to stay comfortable</li>
+          <li>Assume everything you've written is correct</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: SPACING & INTERLEAVING -->
+<section id="spacing">
+  <div class="container">
+    <div class="section-label">04 — Strategy 2</div>
+    <h2>Spacing &amp; Interleaving</h2>
+    <p class="lead">Spreading revision into small chunks over time beats a single long session. Interleaving — switching between subjects within one session — compounds the benefit.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">📅</div>
+        <h3>Spaced practice</h3>
+        <p>Leave time between revision sessions on the same topic. The gap forces your brain to work harder to retrieve information — which is exactly what strengthens the memory trace.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#f0fdf4">🔀</div>
+        <h3>Interleaving</h3>
+        <p>Switch between topics during a session rather than studying one subject in a block. It feels harder — and it should. The difficulty is the point: it builds flexible, durable knowledge.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#fef3c7">⚠️</div>
+        <h3>Avoid cramming</h3>
+        <p>Last-minute cramming overloads working memory and creates false confidence. Even if it produces short-term recall, information encoded under pressure is rarely retained long enough for an exam.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Exception:</strong> If a subject involves a narrative or continuous story (like a sequence of historical events), revise that section in one piece rather than breaking it up.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: DELIBERATE PRACTICE -->
+<section id="practice">
+  <div class="container">
+    <div class="section-label">05 — Strategy 3</div>
+    <h2>Deliberate Practice</h2>
+    <p class="lead">Revision without practice is incomplete. Students need to apply their knowledge — not just recall it — under conditions that resemble the exam.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" style="background:#faf5ff">🎯</div>
+        <h3>Target weak areas</h3>
+        <p>Comfort zone revision of easy material feels productive but isn't. Deliberate practice means going to the hard topics — the ones that feel uncomfortable — because that's where growth is.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#f0fdf4">✅</div>
+        <h3>Check against mark schemes</h3>
+        <p>After completing practice questions, compare answers against mark schemes or have a teacher review them. Without feedback, practice reinforces errors as well as correct answers.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">⏱️</div>
+        <h3>Respect exam timing</h3>
+        <p>Practice under timed conditions from early on. Spending too long on questions in revision creates habits that don't transfer to the exam room.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px; margin-bottom:16px; font-size:20px; font-weight:normal">The Pomodoro Technique</h3>
+
+    <div class="pomodoro">
+      <div class="pom-block work"><div class="time">25</div><div class="name">Focus session</div></div>
+      <div class="pom-sep">→</div>
+      <div class="pom-block break"><div class="time">5</div><div class="name">Short break</div></div>
+      <div class="pom-sep">→</div>
+      <div class="pom-block work"><div class="time">25</div><div class="name">Focus session</div></div>
+      <div class="pom-sep">→</div>
+      <div class="pom-block break"><div class="time">5</div><div class="name">Short break</div></div>
+      <div class="pom-sep">×4</div>
+      <div class="pom-block long"><div class="time">20</div><div class="name">Long break</div></div>
+    </div>
+
+    <p class="pom-repeat" style="font-family:Georgia; font-size:14px; color:#4b5563; margin-top:12px">Four 25-minute blocks with 5-minute rests, then a longer break. Keeps working memory fresh and prevents fatigue from reducing the quality of practice.</p>
+  </div>
+</section>
+
+<!-- SECTION 6: SUMMARISING & DUAL CODING -->
+<section id="summarising">
+  <div class="container">
+    <div class="section-label">06 — Strategies 4 &amp; 5</div>
+    <h2>Summarising, Chunking &amp; Dual Coding</h2>
+    <p class="lead">Breaking material into manageable pieces prevents working memory overload. Combining words with images encodes information in two ways simultaneously — which research shows significantly boosts retention.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" style="background:#fef3c7">📦</div>
+        <h3>Chunking</h3>
+        <p>Break text into sections and give each a heading. Work through one section at a time — understand it, summarise it, test yourself on it before moving on.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">🖍️</div>
+        <h3>Selective highlighting</h3>
+        <p>Highlight only core information, not everything. Ask: what is actually needed to answer an exam question? Then bullet-point that information onto a revision card.</p>
+      </div>
+    </div>
+
+    <div class="dual-wrap">
+      <div class="dc-text">
+        <h3 style="font-size:18px; font-weight:normal; margin-bottom:16px">Dual Coding in Practice</h3>
+        <p style="font-size:14px; color:#4b5563; margin-bottom:20px">Combining words and visuals increases learning because the brain processes them through separate channels. Use both together and neither gets crowded.</p>
+        <div class="dc-row">
+          <span class="pill words">Words</span>
+          <span class="plus">+</span>
+          <span class="pill images">Diagram</span>
+          <span class="result">→ Process explained visually</span>
+        </div>
+        <div class="dc-row">
+          <span class="pill words">Definition</span>
+          <span class="plus">+</span>
+          <span class="pill images">Sketch / icon</span>
+          <span class="result">→ Faster recall under pressure</span>
+        </div>
+        <div class="dc-row">
+          <span class="pill words">Timeline</span>
+          <span class="plus">+</span>
+          <span class="pill images">Visual map</span>
+          <span class="result">→ Relationships become clear</span>
+        </div>
+        <div class="dc-row">
+          <span class="pill words">Formula</span>
+          <span class="plus">+</span>
+          <span class="pill images">Worked example</span>
+          <span class="result">→ Application is remembered, not just the rule</span>
+        </div>
+      </div>
+      <div class="dc-visual">
+        <svg viewBox="0 0 260 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="110" height="70" rx="10" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+          <text x="65" y="42" text-anchor="middle" fill="#1d4ed8" font-size="13" font-family="Georgia">Words</text>
+          <text x="65" y="60" text-anchor="middle" fill="#1d4ed8" font-size="11" font-family="Courier New">Verbal channel</text>
+
+          <rect x="140" y="10" width="110" height="70" rx="10" fill="#fce7f3" stroke="#f9a8d4" stroke-width="1.5"/>
+          <text x="195" y="42" text-anchor="middle" fill="#9d174d" font-size="13" font-family="Georgia">Images</text>
+          <text x="195" y="60" text-anchor="middle" fill="#9d174d" font-size="11" font-family="Courier New">Visual channel</text>
+
+          <line x1="120" y1="45" x2="140" y2="45" stroke="#d1d5db" stroke-width="1.5"/>
+          <text x="130" y="42" text-anchor="middle" fill="#9ca3af" font-size="14">+</text>
+
+          <path d="M65,80 L65,110 L130,140 L195,110 L195,80" stroke="#d1d5db" stroke-width="1.5" fill="none"/>
+
+          <rect x="70" y="140" width="120" height="50" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+          <text x="130" y="163" text-anchor="middle" fill="#166534" font-size="12" font-family="Georgia">Long-term</text>
+          <text x="130" y="179" text-anchor="middle" fill="#166534" font-size="11" font-family="Courier New">Memory</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: WHAT DOESN'T WORK -->
+<section>
+  <div class="container">
+    <div class="section-label">07 — What to avoid</div>
+    <h2>Ineffective Revision Strategies</h2>
+    <p class="lead">These approaches feel like revision — they are not. Students often spend significant time on these because they are low-effort and comfortable. They produce little to no improvement in exam performance.</p>
+
+    <div class="ineffective">
+      <div class="ineff-card">
+        <div class="icon">📖</div>
+        <p><strong>Re-reading notes</strong> — Passive re-reading creates familiarity, not recall. Information needs to be retrieved, not just seen again.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">✍️</div>
+        <p><strong>Copying from textbooks</strong> — Writing out information without engaging with it adds nothing to long-term memory.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">⏰</div>
+        <p><strong>Last-minute cramming</strong> — Overloads working memory, causes stress, and the information rarely survives past the exam.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">🖊️</div>
+        <p><strong>Highlighting for its own sake</strong> — Without follow-up retrieval, highlighting is decoration. Students often highlight too much, which signals nothing.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">📱</div>
+        <p><strong>Revising with a phone nearby</strong> — Research shows phones reduce concentration and impair working memory even when not actively used.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">🎧</div>
+        <p><strong>Revising with music</strong> — You are more likely to remember the song lyrics than the material you were meant to be learning.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">😌</div>
+        <p><strong>Comfort zone revision</strong> — Only revising topics already mastered creates a false sense of readiness and avoids the areas that need work most.</p>
+      </div>
+      <div class="ineff-card">
+        <div class="icon">🗂️</div>
+        <p><strong>Too much information per page</strong> — Overloading a single page of notes or a single flashcard crowds working memory and reduces the chance of any of it being retained.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: HABITS -->
+<section id="habits">
+  <div class="container">
+    <div class="section-label">08 — Routines</div>
+    <h2>Building Revision Habits</h2>
+    <p class="lead">Goals set a direction. Habits get you there. Research on behaviour change points to four properties that help new habits stick — and parents can support each of them.</p>
+
+    <div class="habits-grid">
+      <div class="habit">
+        <div class="icon">👁️</div>
+        <h4>Make it obvious</h4>
+        <p>One dedicated revision space. Materials left out and ready. Timetable posted somewhere visible at home.</p>
+      </div>
+      <div class="habit">
+        <div class="icon">📐</div>
+        <h4>Start small</h4>
+        <p>Begin with short sessions — 20–30 minutes — and build up. Reduce distractions before each session begins.</p>
+      </div>
+      <div class="habit">
+        <div class="icon">🤝</div>
+        <h4>Make it attractive</h4>
+        <p>Focused revision with a friend (alongside solo sessions) can help. Building in a reward after a session maintains motivation.</p>
+      </div>
+      <div class="habit">
+        <div class="icon">📈</div>
+        <h4>Make it satisfying</h4>
+        <p>Track progress — tick off completed sessions on the timetable. Small visible wins build momentum and motivation.</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>For parents:</strong> Knowing your child's revision timetable creates accountability. Asking "what did you cover today?" — not as a test, just as conversation — reinforces the habit and provides a natural retrieval moment.
+    </div>
+
+    <h3 style="margin-top:48px; margin-bottom:16px; font-size:18px; font-weight:normal">Effective revision environment</h3>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon" style="background:#f0fdf4">🔕</div>
+        <h3>Phone away, not nearby</h3>
+        <p>Even a face-down phone on the desk reduces available attention. The phone should be in a different room during revision sessions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">🛏️</div>
+        <h3>Sleep matters</h3>
+        <p>Sleep is when the brain consolidates memories formed during the day. Late-night screen time before bed disrupts this — and directly undermines the revision done that evening.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#fef3c7">🪑</div>
+        <h3>Clear, comfortable space</h3>
+        <p>An uncluttered, consistent workspace reduces cognitive load before revision even begins. The environment should signal: this is where work happens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: TIMETABLE -->
+<section id="timetable">
+  <div class="container">
+    <div class="section-label">09 — Planning</div>
+    <h2>Creating a Revision Timetable</h2>
+    <p class="lead">A timetable is only useful if it's visible, realistic, and tracked. Here's how to build one that works.</p>
+
+    <div class="cards" style="margin-bottom:40px">
+      <div class="card">
+        <div class="card-icon" style="background:#fef3c7">1</div>
+        <h3>Collate all topics</h3>
+        <p>List every subject and topic. Identify which areas need the most focus — these should appear more often in the timetable.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#eff6ff">2</div>
+        <h3>Build in 30-minute slots</h3>
+        <p>Use 30-minute blocks with breaks built in. Leave at least two days between sessions on the same topic to allow for spacing.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:#f0fdf4">3</div>
+        <h3>Make it visible and trackable</h3>
+        <p>Print it or display it prominently. Tick off completed sessions. Have someone at home keep a copy — accountability strengthens follow-through.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px; font-weight:normal; margin-bottom:8px">Example timetable structure</h3>
+    <p style="color:#4b5563; font-size:14px; margin-bottom:20px">Each 30-minute slot covers a single topic. Topics are spread across the week with gaps between each repeat.</p>
+
+    <div class="timetable-wrap">
+      <table class="tt">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+            <th>Sun</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">30 min</td>
+            <td><span class="slot sci">Reactions</span></td>
+            <td><span class="slot hist">Weimar</span></td>
+            <td><span class="slot hist">League of Nations</span></td>
+            <td><span class="slot eng">Theatre texts</span></td>
+            <td><span class="slot sci">Atoms &amp; protons</span></td>
+            <td><span class="slot eng">Author experience</span></td>
+            <td><span class="slot math">Properties</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">30 min</td>
+            <td><span class="slot eng">Late romance plays</span></td>
+            <td><span class="slot math">Expansion</span></td>
+            <td><span class="slot sci">Compounds</span></td>
+            <td><span class="slot math">Partial fractions</span></td>
+            <td><span class="slot hist">Rise of Hitler</span></td>
+            <td><span class="slot math">Partial fractions</span></td>
+            <td><span class="slot eng">Theatre texts</span></td>
+          </tr>
+          <tr>
+            <td class="row-label" style="color:#16a34a">Break</td>
+            <td colspan="7" class="brk">—</td>
+          </tr>
+          <tr>
+            <td class="row-label">30 min</td>
+            <td><span class="slot math">Equations</span></td>
+            <td><span class="slot eng">Act One</span></td>
+            <td><span class="slot hist">Manchuria Crisis</span></td>
+            <td><span class="slot math">Properties</span></td>
+            <td><span class="slot sci">Compounds</span></td>
+            <td><span class="slot eng">Power &amp; Control</span></td>
+            <td><span class="slot eng">Author experience</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">30 min</td>
+            <td><span class="slot math">Properties</span></td>
+            <td><span class="slot hist">Women in Nazi Germany</span></td>
+            <td><span class="slot eng">Power &amp; Control</span></td>
+            <td><span class="slot eng">Act One</span></td>
+            <td><span class="slot hist">Appeasement</span></td>
+            <td><span class="slot hist">Police State</span></td>
+            <td><span class="slot hist">Opposition to Nazis</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap">
+      <span style="display:inline-block; border-radius:6px; padding:4px 12px; font-size:12px; background:#fce7f3;">English</span>
+      <span style="display:inline-block; border-radius:6px; padding:4px 12px; font-size:12px; background:#dbeafe;">Maths</span>
+      <span style="display:inline-block; border-radius:6px; padding:4px 12px; font-size:12px; background:#dcfce7;">Science</span>
+      <span style="display:inline-block; border-radius:6px; padding:4px 12px; font-size:12px; background:#fef3c7;">History</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>BSC Revision Strategies Handbook · 2025–2026</p>
+  <p style="margin-top:8px; font-size:12px">Based on research by Ebbinghaus (1885), Roediger &amp; Karpicke (2006), and the science of learning.</p>
+  <p style="margin-top:16px; font-size:12px; opacity:.6">Made with <a href="https://claude.ai/code" style="color:inherit">Claude Code</a> based on BSC Revision Strategies Handbook · <a href="https://creativehappens.ru/en" style="color:inherit" target="_blank" rel="noopener">Creative Happens</a></p>
+</footer>
+
+</body>
+</html>
