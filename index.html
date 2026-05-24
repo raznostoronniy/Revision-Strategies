@@ -476,7 +476,8 @@
   .dc-row {
     display: flex;
     align-items: center;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 8px 12px;
     padding: 12px 0;
     border-bottom: 1px solid var(--border);
   }
@@ -490,8 +491,16 @@
   }
   .dc-row .pill.words { background: #dbeafe; color: #1d4ed8; }
   .dc-row .pill.images { background: #fce7f3; color: #9d174d; }
-  .dc-row .plus { font-size: 20px; color: var(--muted); }
-  .dc-row .result { font-size: 13px; color: #374151; }
+  .dc-row .plus { font-size: 20px; color: var(--muted); flex-shrink: 0; }
+  .dc-row .result {
+    font-size: 13px;
+    color: #374151;
+    width: 100%;
+    padding-left: 2px;
+  }
+  @media (min-width: 500px) {
+    .dc-row .result { width: auto; }
+  }
 
   /* FOOTER */
   footer {
